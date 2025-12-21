@@ -181,7 +181,7 @@ fn complete_transfer_wrapped(
     let payer_token = &ctx.accounts.payer_token;
 
     // Mint authority is who has the authority to mint.
-    let mint_authority_seeds = &[MINT_AUTHORITY_SEED_PREFIX, &[ctx.bumps["mint_authority"]]];
+    let mint_authority_seeds = &[MINT_AUTHORITY_SEED_PREFIX, &[ctx.bumps.mint_authority]];
 
     // If there is a payout to the relayer and the relayer's token account differs from the transfer
     // recipient's, we have to make an extra mint.

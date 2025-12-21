@@ -59,7 +59,7 @@ pub mod core_bridge_hello_world {
                 },
                 &[&[
                     core_bridge::PROGRAM_EMITTER_SEED_PREFIX,
-                    &[ctx.bumps["core_program_emitter"]],
+                    &[ctx.bumps.core_program_emitter],
                 ]],
             ),
             core_bridge::PublishMessageDirective::ProgramMessage {

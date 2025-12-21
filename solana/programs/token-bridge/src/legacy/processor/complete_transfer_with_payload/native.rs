@@ -181,7 +181,7 @@ fn complete_transfer_with_payload_native(
             },
             &[&[
                 CUSTODY_AUTHORITY_SEED_PREFIX,
-                &[ctx.bumps["custody_authority"]],
+                &[ctx.bumps.custody_authority],
             ]],
         ),
         transfer_amount,

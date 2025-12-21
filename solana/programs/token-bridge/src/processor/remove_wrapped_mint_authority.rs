@@ -42,7 +42,7 @@ pub fn remove_wrapped_mint_authority(ctx: Context<RemoveWrappedMintAuthority>) -
                 current_authority: ctx.accounts.mint_authority.to_account_info(),
                 account_or_mint: ctx.accounts.mint.to_account_info(),
             },
-            &[&[MINT_AUTHORITY_SEED_PREFIX, &[ctx.bumps["mint_authority"]]]],
+            &[&[MINT_AUTHORITY_SEED_PREFIX, &[ctx.bumps.mint_authority]]],
         ),
         token::spl_token::instruction::AuthorityType::MintTokens,
         None,

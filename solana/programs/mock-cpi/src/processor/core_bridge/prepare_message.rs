@@ -66,7 +66,7 @@ pub fn mock_prepare_message_v1(
             },
             &[&[
                 EMITTER_AUTHORITY_SEED_PREFIX,
-                &[ctx.bumps["emitter_authority"]],
+                &[ctx.bumps.emitter_authority],
             ]],
         ),
         core_bridge::InitMessageV1Args {

@@ -6,8 +6,8 @@ use crate::{
 };
 use anchor_lang::{prelude::*, system_program};
 use anchor_spl::{metadata, token};
+use mpl_token_metadata::MAX_SYMBOL_LENGTH;
 use core_bridge_program::sdk as core_bridge;
-use mpl_token_metadata::state::DataV2;
 use wormhole_raw_vaas::token_bridge::{Attestation, TokenBridgeMessage};
 
 #[derive(Accounts)]
@@ -203,7 +203,7 @@ fn handle_create_wrapped(ctx: Context<CreateOrUpdateWrapped>) -> Result<()> {
                 &[&[
                     WrappedAsset::SEED_PREFIX,
                     ctx.accounts.wrapped_mint.key().as_ref(),
-                    &[ctx.bumps["wrapped_asset"]],
+                    &[ctx.bumps.wrapped_asset],
                 ]],
             ),
             WrappedAsset::INIT_SPACE,
@@ -227,7 +227,7 @@ fn handle_create_wrapped(ctx: Context<CreateOrUpdateWrapped>) -> Result<()> {
                 system_program: ctx.accounts.system_program.to_account_info(),
                 rent: ctx.accounts.mpl_token_metadata_program.to_account_info(), // optional rent
             },
-            &[&[MINT_AUTHORITY_SEED_PREFIX, &[ctx.bumps["mint_authority"]]]],
+            &[&[MINT_AUTHORITY_SEED_PREFIX, &[ctx.bumps.mint_authority]]],
         ),
         prepare_data_v2(attestation),
         true,
@@ -322,7 +322,7 @@ fn handle_update_wrapped(ctx: Context<CreateOrUpdateWrapped>) -> Result<()> {
                 metadata: ctx.accounts.token_metadata.to_account_info(),
                 update_authority: ctx.accounts.mint_authority.to_account_info(),
             },
-            &[&[MINT_AUTHORITY_SEED_PREFIX, &[ctx.bumps["mint_authority"]]]],
+            &[&[MINT_AUTHORITY_SEED_PREFIX, &[ctx.bumps.mint_authority]]],
         ),
         None,
         Some(prepare_data_v2(attestation)),
@@ -347,12 +347,12 @@ fn cap_decimals(decimals: u8) -> u8 {
     std::cmp::min(decimals, MAX_DECIMALS)
 }
 
-fn prepare_data_v2(attestation: &Attestation) -> DataV2 {
+fn prepare_data_v2(attestation: &Attestation) -> anchor_spl::metadata::mpl_token_metadata::types::DataV2 {
     // Truncate symbol to 10 characters (the maximum length for Token Metadata's symbol).
     let mut symbol = attestation.symbol().to_string();
-    symbol.truncate(mpl_token_metadata::state::MAX_SYMBOL_LENGTH);
+    symbol.truncate(MAX_SYMBOL_LENGTH);
 
-    DataV2 {
+    anchor_spl::metadata::mpl_token_metadata::types::DataV2 {
         symbol,
         name: attestation.name().to_string(),
         uri: Default::default(),

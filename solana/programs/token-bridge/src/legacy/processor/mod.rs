@@ -27,9 +27,9 @@ use core_bridge_program::sdk::legacy::ProcessLegacyInstruction;
 
 use super::instruction::LegacyInstruction;
 
-pub fn process_legacy_instruction(
+pub fn process_legacy_instruction<'a>(
     program_id: &Pubkey,
-    account_infos: &[AccountInfo],
+    account_infos: &'a [AccountInfo<'a>],
     mut ix_data: &[u8],
 ) -> Result<()> {
     // TODO: This may not be necessary. Double-check in integration test.
@@ -42,35 +42,36 @@ pub fn process_legacy_instruction(
     // enum. Otherwise, we bail out.
     match LegacyInstruction::deserialize(&mut ix_data)? {
         LegacyInstruction::Initialize => {
-            Initialize::process_instruction(program_id, account_infos, ix_data)
+            Initialize::process_instruction(program_id, account_infos, ix_data, InitializeBumps::default())
         }
         LegacyInstruction::AttestToken => {
-            AttestToken::process_instruction(program_id, account_infos, ix_data)
+            AttestToken::process_instruction(program_id, account_infos, ix_data, AttestTokenBumps::default())
         }
         LegacyInstruction::CompleteTransferNative => {
-            CompleteTransferNative::process_instruction(program_id, account_infos, ix_data)
+            CompleteTransferNative::process_instruction(program_id, account_infos, ix_data, CompleteTransferNativeBumps::default())
         }
         LegacyInstruction::CompleteTransferWrapped => {
-            CompleteTransferWrapped::process_instruction(program_id, account_infos, ix_data)
+            CompleteTransferWrapped::process_instruction(program_id, account_infos, ix_data, CompleteTransferWrappedBumps::default())
         }
         LegacyInstruction::TransferTokensWrapped => {
-            TransferTokensWrapped::process_instruction(program_id, account_infos, ix_data)
+            TransferTokensWrapped::process_instruction(program_id, account_infos, ix_data, TransferTokensWrappedBumps::default())
         }
         LegacyInstruction::TransferTokensNative => {
-            TransferTokensNative::process_instruction(program_id, account_infos, ix_data)
+            TransferTokensNative::process_instruction(program_id, account_infos, ix_data, TransferTokensNativeBumps::default())
         }
         LegacyInstruction::RegisterChain => err!(ErrorCode::Deprecated),
         LegacyInstruction::CreateOrUpdateWrapped => {
-            CreateOrUpdateWrapped::process_instruction(program_id, account_infos, ix_data)
+            CreateOrUpdateWrapped::process_instruction(program_id, account_infos, ix_data, CreateOrUpdateWrappedBumps::default())
         }
         LegacyInstruction::UpgradeContract => {
-            UpgradeContract::process_instruction(program_id, account_infos, ix_data)
+            UpgradeContract::process_instruction(program_id, account_infos, ix_data, UpgradeContractBumps::default())
         }
         LegacyInstruction::CompleteTransferWithPayloadNative => {
             CompleteTransferWithPayloadNative::process_instruction(
                 program_id,
                 account_infos,
                 ix_data,
+                CompleteTransferWithPayloadNativeBumps::default(),
             )
         }
         LegacyInstruction::CompleteTransferWithPayloadWrapped => {
@@ -78,6 +79,7 @@ pub fn process_legacy_instruction(
                 program_id,
                 account_infos,
                 ix_data,
+                CompleteTransferWithPayloadWrappedBumps::default(),
             )
         }
         LegacyInstruction::TransferTokensWithPayloadWrapped => {
@@ -85,10 +87,11 @@ pub fn process_legacy_instruction(
                 program_id,
                 account_infos,
                 ix_data,
+                TransferTokensWithPayloadWrappedBumps::default(),
             )
         }
         LegacyInstruction::TransferTokensWithPayloadNative => {
-            TransferTokensWithPayloadNative::process_instruction(program_id, account_infos, ix_data)
+            TransferTokensWithPayloadNative::process_instruction(program_id, account_infos, ix_data, TransferTokensWithPayloadNativeBumps::default())
         }
     }
 }

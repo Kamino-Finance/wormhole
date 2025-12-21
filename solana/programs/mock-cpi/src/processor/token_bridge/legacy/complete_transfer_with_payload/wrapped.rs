@@ -67,12 +67,12 @@ pub fn mock_legacy_complete_transfer_with_payload_wrapped(
         (Some(authority), _) => (
             authority,
             token_bridge::PROGRAM_REDEEMER_SEED_PREFIX,
-            ctx.bumps["token_bridge_program_redeemer_authority"],
+            ctx.bumps.token_bridge_program_redeemer_authority,
         ),
         (None, Some(authority)) => (
             authority,
             CUSTOM_REDEEMER_SEED_PREFIX,
-            ctx.bumps["token_bridge_custom_redeemer_authority"],
+            ctx.bumps.token_bridge_custom_redeemer_authority,
         ),
         (None, None) => return err!(ErrorCode::AccountNotEnoughKeys),
     };

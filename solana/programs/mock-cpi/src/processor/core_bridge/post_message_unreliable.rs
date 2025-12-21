@@ -69,12 +69,12 @@ pub fn mock_post_message_unreliable(
                 system_program: ctx.accounts.system_program.to_account_info(),
             },
             &[
-                &[LEGACY_EMITTER_SEED_PREFIX, &[ctx.bumps["core_emitter"]]],
+                &[LEGACY_EMITTER_SEED_PREFIX, &[ctx.bumps.core_emitter]],
                 &[
                     MESSAGE_SEED_PREFIX,
                     ctx.accounts.payer.key().as_ref(),
                     nonce.to_le_bytes().as_ref(),
-                    &[ctx.bumps["core_message"]],
+                    &[ctx.bumps.core_message],
                 ],
             ],
         ),

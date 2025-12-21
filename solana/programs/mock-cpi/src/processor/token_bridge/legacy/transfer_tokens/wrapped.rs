@@ -110,7 +110,7 @@ pub fn mock_legacy_transfer_tokens_wrapped(
                 MESSAGE_SEED_PREFIX,
                 ctx.accounts.payer.key().as_ref(),
                 sequence_number.as_ref(),
-                &[ctx.bumps["core_message"]],
+                &[ctx.bumps.core_message],
             ]],
         ),
         token_bridge::TransferTokensArgs {

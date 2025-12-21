@@ -159,10 +159,14 @@ where
     }
 }
 
-/// Trait used for legacy instruction handlers. It is used to process instructions from
-/// legacy programs, where an enum defines the instruction type (one byte selector).
-pub trait ProcessLegacyInstruction<'info, T: AnchorDeserialize>:
-    Accounts<'info> + AccountsExit<'info> + ToAccountInfos<'info>
+pub trait ProcessLegacyInstruction<'info, T>
+where
+    T: AnchorDeserialize,
+    Self:
+    anchor_lang::Bumps +
+    anchor_lang::Accounts<'info, <Self as anchor_lang::Bumps>::Bumps> +
+    anchor_lang::AccountsExit<'info> +
+    anchor_lang::ToAccountInfos<'info>,
 {
     /// This name is what gets written to in a program log similar to how Anchor instructions are
     /// logged. This name is logged in the process instruction method.
@@ -170,7 +174,7 @@ pub trait ProcessLegacyInstruction<'info, T: AnchorDeserialize>:
 
     /// This function resembles an instruction handler method written for an ordinary Anchor
     /// program. This method gets invoked in the process instruction method.
-    const ANCHOR_IX_FN: fn(Context<Self>, T) -> Result<()>;
+    const ANCHOR_IX_FN: fn(Context<'_, '_, '_, 'info, Self>, T) -> Result<()>;
 
     /// This method is used to order the accounts in the same order as the Anchorized account
     /// contexts. In the legacy implementation, some accounts were not required to be defined in any
@@ -220,20 +224,19 @@ pub trait ProcessLegacyInstruction<'info, T: AnchorDeserialize>:
     /// borrowed account data via exit.
     fn process_instruction(
         program_id: &Pubkey,
-        account_infos: &[AccountInfo<'info>],
+        account_infos: &'info [AccountInfo<'info>],
         mut ix_data: &[u8],
+        mut bumps: <Self as anchor_lang::Bumps>::Bumps,
     ) -> Result<()> {
         #[cfg(not(feature = "no-log-ix-name"))]
         msg!("Instruction: {}", Self::LOG_IX_NAME);
 
-        let mut bumps = std::collections::BTreeMap::new();
-
-        let mut account_infos: &[_] = &Self::order_account_infos(account_infos)?;
+        let mut ordered = account_infos.clone();
 
         // Generate accounts struct. This checks account constraints, including PDAs.
         let mut accounts = Self::try_accounts(
             program_id,
-            &mut account_infos,
+            &mut ordered,
             ix_data,
             &mut bumps,
             &mut std::collections::BTreeSet::new(),
@@ -242,10 +245,7 @@ pub trait ProcessLegacyInstruction<'info, T: AnchorDeserialize>:
         // Create new context of these accounts.
         let ctx = Context::new(program_id, &mut accounts, account_infos, bumps);
 
-        // Execute method that takes this context with specified instruction arguments.
         Self::ANCHOR_IX_FN(ctx, T::deserialize(&mut ix_data)?)?;
-
-        // Finally clean up (this sets data from account struct members into account data).
         accounts.exit(program_id)
     }
 }

@@ -124,9 +124,9 @@ pub mod wormhole_core_bridge_solana {
     }
 
     /// Process legacy Core Bridge instructions. See [legacy](crate::legacy) for more info.
-    pub fn process_legacy_instruction(
+    pub fn process_legacy_instruction<'a>(
         program_id: &Pubkey,
-        account_infos: &[AccountInfo],
+        account_infos: &'a [AccountInfo<'a>],
         ix_data: &[u8],
     ) -> Result<()> {
         legacy::process_legacy_instruction(program_id, account_infos, ix_data)

@@ -186,7 +186,7 @@ fn complete_transfer_with_payload_wrapped(
                 to: ctx.accounts.dst_token.to_account_info(),
                 authority: ctx.accounts.mint_authority.to_account_info(),
             },
-            &[&[MINT_AUTHORITY_SEED_PREFIX, &[ctx.bumps["mint_authority"]]]],
+            &[&[MINT_AUTHORITY_SEED_PREFIX, &[ctx.bumps.mint_authority]]],
         ),
         mint_amount,
     )

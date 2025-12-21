@@ -109,7 +109,7 @@ impl<'info> core_bridge::legacy::ProcessLegacyInstruction<'info, AttestTokenArgs
 fn attest_token(ctx: Context<AttestToken>, args: AttestTokenArgs) -> Result<()> {
     let AttestTokenArgs { nonce } = args;
 
-    let metadata = &ctx.accounts.token_metadata.data;
+    let metadata = &ctx.accounts.token_metadata;
 
     // Finally post Wormhole message via Core Bridge.
     utils::cpi::publish_token_bridge_message(
@@ -124,7 +124,7 @@ fn attest_token(ctx: Context<AttestToken>, args: AttestTokenArgs) -> Result<()> 
                 fee_collector: ctx.accounts.core_fee_collector.clone(),
                 system_program: ctx.accounts.system_program.to_account_info(),
             },
-            &[&[EMITTER_SEED_PREFIX, &[ctx.bumps["core_emitter"]]]],
+            &[&[EMITTER_SEED_PREFIX, &[ctx.bumps.core_emitter]]],
         ),
         nonce,
         crate::messages::Attestation {

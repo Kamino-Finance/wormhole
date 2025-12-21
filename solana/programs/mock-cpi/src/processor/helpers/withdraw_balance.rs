@@ -35,7 +35,7 @@ pub fn withdraw_balance(ctx: Context<WithdrawBalance>) -> Result<()> {
             },
             &[&[
                 CUSTOM_REDEEMER_SEED_PREFIX,
-                &[ctx.bumps["custom_redeemer_authority"]],
+                &[ctx.bumps.custom_redeemer_authority],
             ]],
         ),
         ctx.accounts.program_token.amount,

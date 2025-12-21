@@ -188,7 +188,7 @@ fn complete_transfer_native(ctx: Context<CompleteTransferNative>, _args: EmptyAr
     // Custody authority is who has the authority to transfer tokens from the custody account.
     let custody_authority_seeds = &[
         CUSTODY_AUTHORITY_SEED_PREFIX,
-        &[ctx.bumps["custody_authority"]],
+        &[ctx.bumps.custody_authority],
     ];
 
     // If there is a payout to the relayer and the relayer's token account differs from the transfer

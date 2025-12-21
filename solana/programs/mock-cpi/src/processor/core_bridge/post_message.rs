@@ -91,13 +91,13 @@ pub fn mock_post_message(ctx: Context<MockPostMessage>, args: MockPostMessageArg
                 &[
                     &[
                         core_bridge::PROGRAM_EMITTER_SEED_PREFIX,
-                        &[ctx.bumps["core_program_emitter"]],
+                        &[ctx.bumps.core_program_emitter],
                     ],
                     &[
                         MESSAGE_SEED_PREFIX,
                         ctx.accounts.payer.key().as_ref(),
                         sequence.as_ref(),
-                        &[ctx.bumps["core_message"]],
+                        &[ctx.bumps.core_message],
                     ],
                 ],
             ),
@@ -123,13 +123,13 @@ pub fn mock_post_message(ctx: Context<MockPostMessage>, args: MockPostMessageArg
                 &[
                     &[
                         LEGACY_EMITTER_SEED_PREFIX,
-                        &[ctx.bumps["core_custom_emitter"]],
+                        &[ctx.bumps.core_custom_emitter],
                     ],
                     &[
                         MESSAGE_SEED_PREFIX,
                         ctx.accounts.payer.key().as_ref(),
                         sequence.as_ref(),
-                        &[ctx.bumps["core_message"]],
+                        &[ctx.bumps.core_message],
                     ],
                 ],
             ),

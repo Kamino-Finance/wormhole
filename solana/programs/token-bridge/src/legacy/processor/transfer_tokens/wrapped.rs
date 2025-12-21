@@ -149,7 +149,7 @@ fn transfer_tokens_wrapped(
             },
             &[&[
                 TRANSFER_AUTHORITY_SEED_PREFIX,
-                &[ctx.bumps["transfer_authority"]],
+                &[ctx.bumps.transfer_authority],
             ]],
         ),
         amount,
@@ -180,7 +180,7 @@ fn transfer_tokens_wrapped(
                 fee_collector: ctx.accounts.core_fee_collector.clone(),
                 system_program: ctx.accounts.system_program.to_account_info(),
             },
-            &[&[EMITTER_SEED_PREFIX, &[ctx.bumps["core_emitter"]]]],
+            &[&[EMITTER_SEED_PREFIX, &[ctx.bumps.core_emitter]]],
         ),
         nonce,
         token_transfer,
